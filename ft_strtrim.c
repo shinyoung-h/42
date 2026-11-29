@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 18:55:16 by shur              #+#    #+#             */
-/*   Updated: 2026/11/22 19:16:38 by shur             ###   ########.fr       */
+/*   Updated: 2026/11/29 18:45:13 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -38,13 +38,20 @@ static int	get_start(char const *s1, char const *set)
 	return (start);
 }
 
-static int	get_end(char const *s1, char const *set, size_t end)
+static int	get_end(char const *s1, char const *set, size_t end, size_t start)
 {
-	while (in_set(s1[end], set))
+	while (in_set(s1[end], set) && start < end)
 	{
 		end--;
 	}
 	return (end + 1);
+}
+
+static size_t	len_checker(size_t len)
+{
+	if (len == 0)
+		return (0);
+	return (len - 1);
 }
 
 char	*ft_strtrim(char const *s1, char const *set)
@@ -65,7 +72,7 @@ char	*ft_strtrim(char const *s1, char const *set)
 	if (s1 == NULL)
 		return (buf);
 	start = get_start(s1, set);
-	end = get_end(s1, set, len - 1);
+	end = get_end(s1, set, len_checker(len), start);
 	if (start < end)
 	{
 		ft_strlcpy(buf, &s1[start], end - start + 1);

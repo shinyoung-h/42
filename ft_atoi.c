@@ -6,22 +6,24 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 15:28:42 by shur              #+#    #+#             */
-/*   Updated: 2026/11/18 15:31:32 by shur             ###   ########.fr       */
+/*   Updated: 2026/11/29 19:46:50 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
+#include "libft.h"
+
 int	ft_atoi(const char *nptr)
 {
-	int	i;
-	int	res;
-	int	sign;
+	size_t	i;
+	size_t	res;
+	size_t	sign;
 
 	i = 0;
 	res = 0;
 	sign = 1;
 	while (nptr[i] == ' ' || (nptr[i] >= 9 && nptr[i] <= 13))
 		i++;
-	while (nptr[i] == '-' || nptr[i] == '+')
+	if (nptr[i] == '-' || nptr[i] == '+')
 	{
 		if (nptr[i] == '-')
 			sign = -sign;

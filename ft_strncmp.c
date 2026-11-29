@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 15:07:06 by shur              #+#    #+#             */
-/*   Updated: 2026/11/24 15:47:33 by shur             ###   ########.fr       */
+/*   Updated: 2026/11/29 17:58:52 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,18 +14,22 @@
 
 int	ft_strncmp(const char *s1, const char *s2, size_t n)
 {
-	size_t	i;
+	size_t				i;
+	const unsigned char	*ss1;
+	const unsigned char	*ss2;
 
+	ss1 = (const unsigned char *) s1;
+	ss2 = (const unsigned char *) s2;
 	i = 0;
 	if (n == 0)
 		return (0);
-	while (i <= n -1 && (s1[i] != '\0' || s2[i] != '\0'))
+	while (i <= n -1 && (ss1[i] != '\0' || ss2[i] != '\0'))
 	{
-		if (s1[i] != s2[i])
-			return (s1[i] - s2[i]);
+		if (ss1[i] != ss2[i])
+			return (ss1[i] - ss2[i]);
 		if (i == n - 1)
-			return (s1[i] - s2[i]);
+			return (ss1[i] - ss2[i]);
 		i++;
 	}
-	return (s1[i] - s2[i]);
+	return (ss1[i] - ss2[i]);
 }

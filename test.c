@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:07:39 by shur              #+#    #+#             */
-/*   Updated: 2026/11/26 17:10:27 by shur             ###   ########.fr       */
+/*   Updated: 2026/11/29 21:52:49 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,6 +18,7 @@
 #include <stdlib.h>
 #include <ctype.h>
 #include <limits.h>
+#include <bsd/string.h>
 
 void	print_test_case(int i, int success)
 {
@@ -47,6 +48,11 @@ void	test_atoi(void)
 		"!1",
 		"20!",
 		"1 0",
+		"++100",
+		"  --100",
+		"2147483647",
+		"2147483648",
+		"-2147483648",
 		NULL
 	};
 	printf("Testing atoi: ");
@@ -89,8 +95,8 @@ void	test_bzero(void)
 	print_test_case(0, 1);
 	char bzero2[] = "";
 	char bzero22[] = "";
-	ft_bzero((void *) bzero2, 2);
-	bzero((void *) bzero22, 2);
+	ft_bzero((void *) bzero2, 1);
+	bzero((void *) bzero22, 1);
 	if (strncmp((const char *) bzero2, \
 		(const char *) bzero22, 1) == 0)
 		print_test_case(1, 1);
@@ -319,8 +325,8 @@ void	test_memchr(void)
 		unsigned long b = (unsigned long) memchr((const void *) test, searches[i], 11);
 		test_memchr_helper(i, test, searches[i], a, b);
 	}
-	unsigned long a1 =(unsigned long) ft_memchr((const void *) test, 'o', 0);
-	unsigned long b1 = (unsigned long) memchr((const void *) test, 'o', 0);
+	unsigned long a1 =(unsigned long) ft_memchr((const void *) test, ('o' + 256), 5);
+	unsigned long b1 = (unsigned long) memchr((const void *) test, ('o' + 256), 5);
 	test_memchr_helper(5, test, 'o', a1, b1);
 
 	unsigned long a2 =(unsigned long) ft_memchr((const void *) test, 'a', 11);
@@ -336,7 +342,7 @@ void	test_memcmp(void)
 	char s1[] = {
 		"Hello\0World!"
 	};
-	char *s2[] = {
+	char s2[][16] = {
 		"",
 		"Hello ",
 		"Hello World!",
@@ -538,14 +544,14 @@ void	test_strchr(void)
 	const char test1[] = "abcdefghijklmnopqrstuvwxyz1234567890";
 	//int test2 = '\0';
 	char * addr1[37] = {0};
-	char * addr2[37] = {0};
+	const char * addr2[37] = {0};
 	for (int i = 0; i < 36; i++)
 	{
-		addr1[i] = ft_strchr(test1,(int) test1[i]);
-		addr2[i] = strchr(test1,(int) test1[i]);
+		addr1[i] = ft_strchr(test1, (int) test1[i]);
+		addr2[i] = strchr(test1, (int) test1[i]);
 	}
-	addr1[36] = ft_strchr(test1,'\0');
-	addr2[36] = strchr(test1, '\0');
+	addr1[36] = ft_strchr(test1,('e' + 256));
+	addr2[36] = strchr(test1, ('e' + 256));
 	for (int i = 0; i < 37; i++)
 	{
 		if (addr1[i] == addr2[i])
@@ -565,24 +571,37 @@ void	test_strlcat(void)
 	printf("Testing strlcat:\n");
 	char dest[] = "Hello";
 	char **tests1 = malloc(sizeof(char *) * 14);
+	char **tests2 = malloc(sizeof(char *) * 14);
+
 	tests1[13] = NULL;
 	for (int i = 0; i < 13; i++)
 	{
 		tests1[i] = calloc(12, sizeof(char));
 		memcpy((void *) tests1[i], (void *) dest, 6);
+		tests2[i] = calloc(12, sizeof(char));
+		memcpy((void *) tests2[i], (void *) dest, 6);
 	}
 	const char src[] = " World";
 	for (size_t i = 0; i < 13; i++)
 	{
 		size_t a = ft_strlcat(tests1[i], src, i);
-		printf("arr1=%s, val1=%lu, size=%lu,\n", tests1[i], a, i);
+		size_t b = strlcat(tests2[i], src, i);
+		if (a == b && strcmp(tests1[i], tests2[i]) == 0)
+			print_test_case(i, 1);
+		else
+		{
+			print_test_case(i, 0);
+			printf("arr1=%s, val1=%lu, size=%lu,\n", tests1[i], a, i);
+		}
 	}
 	printf("\n");
 	for (int i = 0; i < 13; i++)
 	{
 		free(tests1[i]);
+		free(tests2[i]);
 	}
 	free(tests1);
+	free(tests2);
 }
 
 void	test_strlcpy(void)
@@ -591,29 +610,46 @@ void	test_strlcpy(void)
 	char src[] = "hello";
 	int testcases = 8;
 	char **tests1 = malloc(sizeof(char *) * (testcases + 1));
+	char **tests2 = malloc(sizeof(char *) * (testcases + 1));
 	tests1[testcases] = NULL;
 	for (int i = 0; i < testcases; i++)
 	{
 		tests1[i] = calloc(6, sizeof(char));
+		tests2[i] = calloc(6, sizeof(char));
 	}
 	for (int i = 0; i < testcases - 1; i++)
 	{
 		int a = ft_strlcpy(tests1[i], src, i);
-		printf("len=%d, des=%s, i=%d,\n", a, tests1[i],i);	
+		int b = strlcpy(tests2[i], src, i);
+		if (a == b && strcmp(tests1[i], tests2[i]) == 0)
+			print_test_case(i, 1);
+		else
+		{
+			print_test_case(i, 0);
+			printf("len=%d, des=%s, i=%d,\n", a, tests1[i],i);
+		}
 	}
 	// char *src2 = NULL;
 	// int a = ft_strlcpy(tests1[testcases-2], src, 6);
-	// printf("len=%d, des=%s, i=%d,\n", a, tests1[testcases-2], testcases-2);
-	
+	// printf("len=%d, des=%s, i=%d,\n", a, tests1[testcases-2], testcases-2);j
 	char src3[] = "";
 	int a1 = ft_strlcpy(tests1[testcases-1], src, 6);
-	printf("len=%d, des=%s, i=%d,\n", a1, tests1[testcases-1], testcases-1);
+	int a2 = strlcpy(tests2[testcases-1], src, 6);
+	if (a1 == a2 && strcmp(tests1[testcases-1], tests2[testcases-1]) == 0)
+		print_test_case(testcases, 1);
+	else
+	{
+		print_test_case(testcases, 0);
+		printf("len_res=%d, len_exp=%d, exp=%s, res=%s, i=%d,\n", a1, a2, tests2[testcases-1], tests1[testcases-1], testcases-1);
+	}
 	printf("\n");
 	for (int i = 0; i < testcases; i++)
 	{
 		free(tests1[i]);
+		free(tests2[i]);
 	}
 	free(tests1);
+	free(tests2);
 }
 
 void	test_strlen(void)
@@ -680,17 +716,24 @@ void	test_strncmp(void)
 void	test_strnstr(void)
 {
 	printf("Testing strnstr:\n");
-	const char *big[] = {"abcdefghijklmnopqrstuvwxyz", "", NULL};
-	const char *little[] = {"stuv", "", NULL};
+	const char *big[] = {"abcdefghijklmnopqrstuvwxyz", ""};
+	const char *little[] = {"stuv", ""};
 	
-	for (int i = 0; i < 3; i++)
+	for (int i = 0; i < 2; i++)
 	{
-		for (int j = 0; j < 3; j++)
+		for (int j = 0; j < 2; j++)
 		{
-			for (int l = 0; l < 26; l++)
+			for (int l = 0, k=0; l < 26; l++, k++)
 			{
 				char *a = ft_strnstr(big[j], little[i], l);
-				printf("little=%s, big=%s a=%s, len=%d\n",little[i], big[j], a, l);
+				char *b = strnstr(big[j], little[i], l);
+				if (a == b)
+					print_test_case(k, 1);
+				else
+				{
+					print_test_case(k, 0);
+					printf("exp=%s, res=%s, len=%d\n", (b == NULL ? "NULL": b), (a == NULL ? "NULL" : a), l);
+				}
 			}
 		}
 	}
@@ -702,8 +745,8 @@ void	test_strrchr(void)
 	printf("Testing strrchr:\n");
 	const char s[] = "abcdefaghijklmnopqrstuv\0awxyz";
 	char c = 'a';
-	char *a = ft_strchr(s, c);
-	char *b = strchr(s, c);
+	char *a = ft_strrchr(s, c);
+	const char *b = strrchr(s, c);
 	if (a == b)
 	{
 		print_test_case(0, 1);
@@ -715,8 +758,8 @@ void	test_strrchr(void)
 	}
 	const char s1[] = "";
 	char c1 = 'a';
-	char *a1 = ft_strchr(s1, c1);
-	char *b1= strchr(s1, c1);
+	char *a1 = ft_strrchr(s1, c1);
+	const char *b1= strrchr(s1, c1);
 	if (a1 == b1)
 	{
 		print_test_case(1, 1);
@@ -764,7 +807,7 @@ void	test_tolower(void)
 	}
 	char d11[] = "";
 	char d22[] = "";
-	for (int i = 0; i < 55; i++)
+	for (int i = 0; i < 1; i++)
 	{
 		d11[i] = (char) ft_tolower(d11[i]);
 		d22[i] = (char) tolower(d22[i]);
@@ -803,7 +846,7 @@ void	test_toupper(void)
 
 	char d11[] = "";
 	char d22[] = "";
-	for (int i = 0; i < 55; i++)
+	for (int i = 0; i < 1; i++)
 	{
 		d11[i] = (char) ft_toupper(d11[i]);
 		d22[i] = (char) toupper(d22[i]);
@@ -927,6 +970,22 @@ void	test_substr(void)
 		}
 		free(substr);
 	}
+	char *r = ft_substr("", 1, 1);
+	if (strcmp(r, "") == 0)
+		print_test_case(5, 1);
+	else
+	{
+		print_test_case(5, 0);
+		printf("exp=%s, res=%s\n","", r);
+	}
+	r = ft_substr("hola", 0, SIZE_MAX);
+	if (strcmp("hola", r) == 0)
+		print_test_case(6, 1);
+	else
+	{
+		print_test_case(6, 0);
+		printf("exp=%s, res=%s\n", "hola", r);
+	}
 	printf("\n");
 }
 
@@ -993,6 +1052,17 @@ void	test_strtrim(void)
 			printf("input=%s, res=%s, exp-res=%s, set=%s\n",tests[i], trimmed, sol[i], set[x]);
 		}
 		free(trimmed);
+	}
+	char test[] = "";
+	char sol1[] = "";
+	char set1[] = "x";
+	char *res = ft_strtrim(test, set1);
+	if (strcmp(sol1, res) == 0)
+		print_test_case(7, 1);
+	else
+	{
+		print_test_case(7, 0);
+		printf("exp=%s, res=%s\n", sol1, res);
 	}
 	printf("\n");
 }
@@ -1126,16 +1196,73 @@ void	test_putchar_fd(void)
 {
 	printf("Testing putchar_fd:\n");
 	char t = '1';
-	int fd = 1;
-	ft_putchar_fd(t, fd);
-	printf(" <-- Do you see a 1?\n");
+	int fds[2];
+	char buf[32];
+	size_t total;
+	ssize_t r;
+	if (pipe(fds) == -1)
+		return ;
+	ft_putchar_fd(t, fds[1]);
+	close(fds[1]);
+	total = 0;
+	while (total < sizeof(buf) - 1)
+	{
+		r = read(fds[0], buf + total, sizeof(buf) - 1 - total);
+		if (r == -1)
+		{
+			close(fds[0]);
+			return ;
+		}
+		if (r == 0)
+			break;
+		total += r;
+	}
+	buf[total] = '\0';
+	close(fds[0]);
+	if (strcmp("1", buf) == 0)
+		print_test_case(0, 1);
+	else
+	{
+		print_test_case(0, 0);
+		printf("exp=%c, res=%s\n",t, buf);
+	}
+	printf("\n");
 }
 
 void	test_putstr_fd(void)
 {
 	printf("Testing %s:\n", __FUNCTION__);
 	char test[] = "Hello World!";
-	ft_putstr_fd(test, 1);
+	int fds[2];
+	char buf[30];
+	size_t total;
+	ssize_t r;
+	if (pipe(fds) == -1)
+		return ;
+	ft_putstr_fd(test, fds[1]);
+	close(fds[1]);
+	total = 0;
+	while (total < sizeof(buf) - 1)
+	{
+		r = read(fds[0], buf + total, sizeof(buf)-1 - total);
+		if (r == -1)
+		{
+			close(fds[0]);
+			return ;
+		}
+		if (r == 0)
+			break;
+		total += r;
+	}
+	buf[total] = '\0';
+	close(fds[0]);
+	if (strcmp(test, buf) == 0)
+		print_test_case(0, 1);
+	else
+	{
+		print_test_case(0, 0);
+		printf("exp=%s, res=%s\n", test, buf);
+	}
 	printf("\n");
 }
 
@@ -1143,15 +1270,92 @@ void	test_putendl_fd(void)
 {
 	printf("Testing %s:\n", __FUNCTION__);
 	char test[] = "Hello World!";
-	ft_putendl_fd(test, 1);
+	int fdes[2];
+	char buf[30];
+	size_t total;
+	ssize_t r;
+	total = 0;
+	if (pipe(fdes) == -1)
+		return ;
+	ft_putendl_fd(test, fdes[1]);
+	close(fdes[1]);
+	while (total < sizeof(buf) - 1)
+	{
+		r = read(fdes[0], buf + total, sizeof(buf) - 1 - total);
+		if (r == -1)
+		{
+			close(fdes[0]);
+			return ;
+		}
+		if (r == 0)
+			break ;
+		total += r;
+	}
+	buf[total] = '\0';
+	if (strcmp("Hello World!\n", buf) == 0)
+		print_test_case(0, 1);
+	else
+	{
+		print_test_case(0, 0);
+		printf("exp=%s, res=%s\n", "Hello World!\n", buf);
+	}
+	close(fdes[0]);
 	printf("\n");
+}
+
+static int	cap_putnbr(int n, char *buf, size_t size)
+{
+	int fds[2];
+	size_t total;
+	ssize_t r;
+
+	if(pipe(fds) == -1)
+		return (-1);
+	ft_putnbr_fd(n, fds[1]);
+	close(fds[1]);
+	total = 0;
+	while (total < size - 1)
+	{
+		r = read(fds[0], buf + total, size - 1 - total);
+		if (r == -1)
+		{
+			close(fds[0]);
+			return (-1);
+		}
+		if (r == 0)
+			break;
+		total += r;
+	}
+	buf[total] = '\0';
+	close(fds[0]);
+	return (0);
 }
 
 void	test_putnbr_fd(void)
 {
-	int i = 123456789;
 	printf("Testing %s:\n", __FUNCTION__);
-	ft_putnbr_fd(i, 1);
+	int tests[] = {0, 5, -5, INT_MAX, INT_MIN};
+	int count;
+	char got[32];
+	char exp[32];
+	count = sizeof(tests)/ sizeof(tests[0]);
+	for (int i = 0; i < count; i++)
+	{
+		snprintf(exp, sizeof(exp), "%d", tests[i]);
+		if (cap_putnbr(tests[i], got, sizeof(got)) == -1)
+		{
+			perror("cap_putnbr");
+			print_test_case(i, 0);
+			continue;
+		}
+		if (strcmp(got, exp) == 0)
+			print_test_case(i, 1);
+		else
+		{
+			print_test_case(i, 0);
+			printf("input=%d, exp=%s, res=%s\n", tests[i], exp, got);
+		}
+	}
 	printf("\n");
 }
 

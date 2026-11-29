@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 20:41:38 by shur              #+#    #+#             */
-/*   Updated: 2026/11/24 15:46:44 by shur             ###   ########.fr       */
+/*   Updated: 2026/11/26 17:30:37 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -89,11 +89,9 @@ static int	write_buf(char **buf, char const *s, char c)
 
 char	**ft_split(char const *s, char c)
 {
-	int		i;
 	int		count;
 	char	**buf;
 
-	i = 0;
 	count = word_count(s, c);
 	buf = malloc(sizeof(char *) * (count + 1));
 	if (buf == NULL)

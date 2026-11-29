@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 17:06:48 by shur              #+#    #+#             */
-/*   Updated: 2026/11/21 18:28:25 by shur             ###   ########.fr       */
+/*   Updated: 2026/11/29 17:26:29 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,7 +28,7 @@ char	*ft_strjoin(char const *s1, char const *s2)
 	if (len_s1 > SIZE_MAX - len_s2)
 		return (NULL);
 	total_len = len_s1 + len_s2;
-	dest = calloc(total_len + 1, sizeof(char));
+	dest = ft_calloc(total_len + 1, sizeof(char));
 	if (dest == NULL)
 		return (NULL);
 	if (s1 != NULL)
