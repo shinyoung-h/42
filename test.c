@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:07:39 by shur              #+#    #+#             */
-/*   Updated: 2026/11/29 21:52:49 by shur             ###   ########.fr       */
+/*   Updated: 2026/11/30 21:14:28 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -182,16 +182,14 @@ void	test_isascii(void)
 	printf("Testing isascii: ");
 	printf("\n");
 	int tests[] = {
-		INT_MIN - 1,
 		INT_MIN,
 		-1,
 		0,
 		127,
 		128,
 		INT_MAX,
-		INT_MAX + 1
 	};
-	for(int i = 0; i < 8; i++)
+	for(int i = 0; i < 6; i++)
 	{
 		int a = ft_isascii(tests[i]);
 		int b = isascii(tests[i]);
@@ -484,6 +482,39 @@ void	test_memmove(void)
 			printf("input=%s, res=%s, builtin-res=%s\n", src2, dest1[idx], dest2[idx]);
 		}
 	}
+	char endgame3_res[] = "AAAAABBBBB";
+	char endgame3_exp[] = "AAAAABBBBB";
+	char *src_res = endgame3_res;
+	char *src_exp = endgame3_exp;
+	char *dst3_res = endgame3_res + 2;
+	char *dst3_exp = endgame3_exp + 2;
+	int n3 = 5;
+	char *rese = (char *) ft_memmove(dst3_res, src_res, n3);
+	char *expe = (char *) memmove(dst3_exp, src_exp, n3);
+	if (strcmp(rese, expe) == 0)
+		print_test_case(1000, 1);
+	else
+	{
+		print_test_case(1000, 0);
+		printf("res=%s, exp=%s\n", rese, expe);
+	}
+
+	char endgame33_res[] = "AAAAABBBBB";
+	char endgame33_exp[] = "AAAAABBBBB";
+	char *src_res3 = endgame33_res + 2;
+	char *src_exp3 = endgame33_exp + 2;
+	char *dst3_res3 = endgame33_res;
+	char *dst3_exp3 = endgame33_exp;
+	char *rese3 = (char *) ft_memmove(dst3_res3, src_res3, n3);
+	char *expe3 = (char *) memmove(dst3_exp3, src_exp3, n3);
+	if (strcmp(rese3, expe3) == 0)
+		print_test_case(1000, 1);
+	else
+	{
+		print_test_case(1000, 0);
+		printf("res=%s, exp=%s\n", rese3, expe3);
+	}
+
 	printf("\n");
 	for (int i = 0; i < len - 1; i++)
 	{
@@ -545,7 +576,7 @@ void	test_strchr(void)
 	//int test2 = '\0';
 	char * addr1[37] = {0};
 	const char * addr2[37] = {0};
-	for (int i = 0; i < 36; i++)
+	for (int i = 0; i < 37; i++)
 	{
 		addr1[i] = ft_strchr(test1, (int) test1[i]);
 		addr2[i] = strchr(test1, (int) test1[i]);
@@ -711,6 +742,16 @@ void	test_strncmp(void)
 				s1, s2[1], a, b, i, s1[i], s2[1][i]);
 		}
 	}
+	char in1[] ="test\200";
+	char in2[] ="test\0";
+	int r1 = ft_strncmp(in1, in2 , 6);
+	if (r1 > 0)
+		print_test_case(1000,1);
+	else
+	{
+		print_test_case(1000, 0);
+		printf("s1=%s, s2=%s\n", in1, in2);
+	}
 	printf("\n");
 }
 void	test_strnstr(void)
@@ -737,6 +778,30 @@ void	test_strnstr(void)
 			}
 		}
 	}
+	char *r1 = ft_strnstr("aaxx", "xx", 4);
+	char *r2 = ft_strnstr("aaxx", "xx", 3);
+	char *r3 = ft_strnstr("abdefgh", "abc", 2);
+	if (*r1 == 'x')
+		print_test_case(100, 1);
+	else
+	{
+		print_test_case(100, 0);
+		printf("str=%s, search=%s, len=%d\n", "aaxx", "xx", 4);
+	}
+	if (r2 == NULL)
+		print_test_case(101, 1);
+	else
+	{
+		print_test_case(101, 0);
+		printf("str=%s, search=%s, len=%d\n", "aaxx", "xx", 3);
+	}
+	if (r3 == NULL)
+		print_test_case(102, 1);
+	else
+	{
+		print_test_case(102, 0);
+		printf("str=%s, search=%s, len=%d\n", "aaxx", "xx", 2);
+	}
 	printf("\n");
 }
 
@@ -757,7 +822,7 @@ void	test_strrchr(void)
 		printf("res=%s, builtin-res=%s\n", a, b);
 	}
 	const char s1[] = "";
-	char c1 = 'a';
+	char c1 = '\0';
 	char *a1 = ft_strrchr(s1, c1);
 	const char *b1= strrchr(s1, c1);
 	if (a1 == b1)
@@ -866,14 +931,16 @@ void	test_toupper(void)
 void	test_calloc(void)
 {
 	printf("Testing calloc:\n");
-	size_t nmemb[] = 	{0, 1, 100, 1000, SIZE_MAX / 2 - 1, 1000};
-	size_t size[] = 		{1, 0, 8, 1, 1000, SIZE_MAX / 2 - 1};
-	int err_num1[5] = {0};
-	int err_num2[5] = {0};
+	size_t nmemb[] = 	{0, 1, 100, 1000, SIZE_MAX / 2 - 1, 2};
+	size_t size[] = 	{1, 0, 8,   1,    2,             SIZE_MAX / 2 - 1};
+	int err_num1[6] = {0};
+	int err_num2[6] = {0};
 	for (int i = 0; i < 6; i++)
 	{
+		errno = 0;
 		void *p1 = ft_calloc(nmemb[i], size[i]);
 		err_num1[i] = errno;
+		errno = 0;
 		void *p2 = calloc(nmemb[i], size[i]);
 		err_num2[i] = errno;
 		if (p1 == NULL && p1 == p2 || p2 == NULL && p1 == p2)
@@ -939,7 +1006,7 @@ void	test_strdup(void)
 void	test_substr(void)
 {
 	printf("Testing substr:\n");
-	const char *test[] = {"abcdfghijklmnopqrstuvwxyz", NULL};
+	const char *test[] = {"abcdfghijklmnopqrstuvwxyz", ""};
 	const char *sol[] = {"nop", "", "", "abcdfghijklmnopqrstuvwxyz", ""};
 	int start[] = {13 - 1, 30, 0, 0, 0};
 	int len[] = {3, 1, 0, 1000, 1};
@@ -978,6 +1045,7 @@ void	test_substr(void)
 		print_test_case(5, 0);
 		printf("exp=%s, res=%s\n","", r);
 	}
+	free(r);
 	r = ft_substr("hola", 0, SIZE_MAX);
 	if (strcmp("hola", r) == 0)
 		print_test_case(6, 1);
@@ -986,14 +1054,15 @@ void	test_substr(void)
 		print_test_case(6, 0);
 		printf("exp=%s, res=%s\n", "hola", r);
 	}
+	free(r);
 	printf("\n");
 }
 
 void	test_strjoin(void)
 {
 	printf("Testing strjoin:\n");
-	const char *pre[] = {NULL, "Hello World", "", "Hello World", "Hello "};
-	const char *suff[] = {"Hello World", NULL, "Hello World", "", "World"};
+	const char *pre[] = {"", "Hello World", "", "Hello World", "Hello "};
+	const char *suff[] = {"Hello World", "", "Hello World", "", "World"};
 	const char sol[] = "Hello World";
 	int len = 5;
 	for (int i = 0; i < len; i++)
@@ -1021,11 +1090,11 @@ void	test_strjoin(void)
 void	test_strtrim(void)
 {
 	printf("Testing strtrim:\n");
-	char *tests[] = {"123456789Hello World123456789","1 1Hello1World1 1", "111111111", "", NULL, "1Hello World1", "1Hello World1"};
-	char *sol[] = {"Hello World", " 1Hello1World1 ", "", "", "", "1Hello World1", "1Hello World1"};
-	char *set[] = {"123456789", "", NULL};
+	char *tests[] = {"123456789Hello World123456789","1 1Hello1World1 1", "111111111", "", "1Hello World1", "1Hello World1"};
+	char *sol[] = {"Hello World", " 1Hello1World1 ", "", "", "1Hello World1", "1Hello World1"};
+	char *set[] = {"123456789", ""};
 	int x = 0;
-	for (int i = 0; i < 7; i++)
+	for (int i = 0; i < 6; i++)
 	{
 		char *trimmed;
 		if (i < 4)
@@ -1034,8 +1103,7 @@ void	test_strtrim(void)
 		}
 		else
 		{
-			trimmed = ft_strtrim(tests[i], set[x]);
-			x++;
+			trimmed = ft_strtrim(tests[i], set[1]);
 		}
 		if (trimmed == NULL)
 		{
@@ -1064,6 +1132,7 @@ void	test_strtrim(void)
 		print_test_case(7, 0);
 		printf("exp=%s, res=%s\n", sol1, res);
 	}
+	free(res);
 	printf("\n");
 }
 
@@ -1122,9 +1191,9 @@ void	test_split(void)
 void	test_itoa(void)
 {
 	printf("Testing itoa:\n");
-	int tests[] = {0, 10, 100, 1345, 20000, -100};
-	char *sol[] = {"0", "10", "100", "1345", "20000", "-100"};
-	for (int i = 0; i < 6; i++)
+	int tests[] = {0, 10, 100, 1345, 20000, -100, INT_MIN, INT_MAX};
+	char *sol[] = {"0", "10", "100", "1345", "20000", "-100", "-2147483648" , "2147483647" };
+	for (int i = 0; i < 8; i++)
 	{
 		char *num = ft_itoa(tests[i]);
 		if (strcmp(num, sol[i]) == 0)
@@ -1143,19 +1212,15 @@ void	test_itoa(void)
 
 static char	to_upper(unsigned int i, char c)
 {
-	if (c >= 'a' && c <= 'z')
-	{
-		return ((c -'a') + 'A');
-	}
-	return (c);
+	return (c + i);
 }
 
 void	test_strmapi(void)
 {
-	char *str = "Hello World!";
+	char *str = "000000";
 	char *new = ft_strmapi(str, to_upper);
 	printf("Testing strmapi:\n");
-	if (strcmp("HELLO WORLD!", new) == 0)
+	if (strcmp("012345", new) == 0)
 		print_test_case(0, 1);
 	else
 	{
@@ -1468,8 +1533,18 @@ void	test_lstadd_back(void)
 		printf("exp=%s, res=%s\n", content2, (char *)last->content);
 	}
 	t_list *succ = new->next;
+	t_list *l = NULL;
+	ft_lstadd_back(&l, new);
+	if (strcmp((char *)(l->content), (char *)(new->content)) == 0)
+		print_test_case(1, 1);
+	else
+	{
+		print_test_case(1, 0);
+		printf("res1=%s, res2=%s - should be same\n",(char *)(l->content), (char *)(new->content));
+	}
 	ft_lstdelone(new, NULL);
 	ft_lstdelone(succ, NULL);
+
 	printf("\n");
 }
 

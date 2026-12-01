@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/21 18:55:16 by shur              #+#    #+#             */
-/*   Updated: 2026/11/29 18:45:13 by shur             ###   ########.fr       */
+/*   Updated: 2026/11/30 23:54:32 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -66,13 +66,13 @@ char	*ft_strtrim(char const *s1, char const *set)
 		len = ft_strlen(s1);
 	if (s1 != NULL && (set == NULL || ft_strlen(set) == 0))
 		return (ft_strdup(s1));
-	buf = ft_calloc(len + 1, sizeof(char));
-	if (buf == NULL)
-		return (NULL);
-	if (s1 == NULL)
-		return (buf);
+	if (s1 == NULL || len == 0)
+		return (ft_calloc(1, 1));
 	start = get_start(s1, set);
 	end = get_end(s1, set, len_checker(len), start);
+	buf = ft_calloc(end - start + 1, sizeof(char));
+	if (buf == NULL)
+		return (NULL);
 	if (start < end)
 	{
 		ft_strlcpy(buf, &s1[start], end - start + 1);
