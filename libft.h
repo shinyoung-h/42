@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/17 12:20:58 by shur              #+#    #+#             */
-/*   Updated: 2026/11/26 17:10:02 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/03 19:39:37 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,7 +14,6 @@
 # define LIBFT_H
 # include <string.h>
 # include <stdint.h>
-# include <errno.h>
 # include <stdlib.h>
 # include <limits.h>
 # include <unistd.h>

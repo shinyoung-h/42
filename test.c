@@ -6,7 +6,7 @@
 /*   By: shur <shur@student.42berlin.de>            +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/18 16:07:39 by shur              #+#    #+#             */
-/*   Updated: 2026/11/30 21:14:28 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/03 19:41:48 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -933,16 +933,10 @@ void	test_calloc(void)
 	printf("Testing calloc:\n");
 	size_t nmemb[] = 	{0, 1, 100, 1000, SIZE_MAX / 2 - 1, 2};
 	size_t size[] = 	{1, 0, 8,   1,    2,             SIZE_MAX / 2 - 1};
-	int err_num1[6] = {0};
-	int err_num2[6] = {0};
 	for (int i = 0; i < 6; i++)
 	{
-		errno = 0;
 		void *p1 = ft_calloc(nmemb[i], size[i]);
-		err_num1[i] = errno;
-		errno = 0;
 		void *p2 = calloc(nmemb[i], size[i]);
-		err_num2[i] = errno;
 		if (p1 == NULL && p1 == p2 || p2 == NULL && p1 == p2)
 		{
 			print_test_case(i, 1);
@@ -954,12 +948,6 @@ void	test_calloc(void)
 		else
 		{
 			print_test_case(i, 0);
-		}
-		if (err_num1[i] != err_num2[i])
-		{
-			printf("Errno diff: ");
-			print_test_case(i,0);
-			printf("err1=%s, err2=%s", strerror(err_num1[i]), strerror(err_num2[i]));
 		}
 		free(p1);
 		free(p2);

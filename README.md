@@ -1,8 +1,8 @@
-*This project has been created as part of the 42 curriculum by shur.*
+This project has been created as part of the 42 curriculum by shur.*
 
 # libft
 
-## Description
+#####Description
 
 **libft** is a static C library (`libft.a`) that re-implements a selection of standard C library functions and adds further utilities for strings, memory, output and singly linked lists. The goal is to understand how these functions work internally and to build a reusable library for later 42 projects, where most standard functions are not allowed.
 
@@ -74,5 +74,6 @@ cc -Wall -Wextra -Werror main.c -L. -lft -o program
 
 ### Use of AI
 
-AI was used as a learning aid and NOT WRITE THE LIBRARY!
+AI was used as a learning aid and did not write any code.
+The README file was AI generated.
 
