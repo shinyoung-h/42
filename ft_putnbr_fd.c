@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/26 16:56:26 by shur              #+#    #+#             */
-/*   Updated: 2026/11/29 16:21:50 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/05 14:32:56 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,13 +14,10 @@
 
 static void	print_num(long n, int fd)
 {
-	char	num;
-
 	if (n > 0)
 	{
 		print_num(n / 10, fd);
-		num = (n % 10) + '0';
-		write(fd, &num, 1);
+		ft_putchar_fd((n % 10) + '0', fd);
 	}
 }
 

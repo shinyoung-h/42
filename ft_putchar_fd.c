@@ -6,7 +6,7 @@
 /*   By: shur <shur@42berlin.de>                    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/24 16:01:33 by shur              #+#    #+#             */
-/*   Updated: 2026/11/24 16:20:34 by shur             ###   ########.fr       */
+/*   Updated: 2026/12/05 14:18:03 by shur             ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -14,8 +14,5 @@
 
 void	ft_putchar_fd(char c, int fd)
 {
-	unsigned char	cc;
-
-	cc = (unsigned char) c;
-	write(fd, &cc, 1);
+	write(fd, &c, 1);
 }

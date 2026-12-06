@@ -66,7 +66,5 @@ clean:
 
 fclean: clean 
 	rm -f $(NAME)
-
-re: fclean all
 #warum?
 .PHONY: all clean fclean re
